@@ -78,9 +78,21 @@
   function close() {
     lb.hidden = true;
     document.body.classList.remove('lb-open');
+    items = galleryItems;
+    lb.classList.remove('lb-single');
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
   items.forEach(function (item, i) { item.addEventListener('click', function () { open(i); }); });
+  // Standalone showcase images (e.g. Vacant Hours concept art) open as a single-image view
+  var galleryItems = items;
+  Array.prototype.forEach.call(document.querySelectorAll('.lb-solo'), function (solo) {
+    solo.addEventListener('click', function () {
+      items = [solo];
+      lb.classList.add('lb-single');
+      open(0);
+    });
+  });
+
   btnClose.addEventListener('click', close);
   btnPrev.addEventListener('click', function () { show(current - 1); });
   btnNext.addEventListener('click', function () { show(current + 1); });
