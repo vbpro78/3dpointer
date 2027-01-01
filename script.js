@@ -83,7 +83,7 @@
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
   items.forEach(function (item, i) { item.addEventListener('click', function () { open(i); }); });
-  // Standalone showcase images (e.g. Vacant Hours concept art) open as a single-image view
+  // Standalone showcase images (e.g. Fling King cover art) open as a single-image view
   var galleryItems = items;
   Array.prototype.forEach.call(document.querySelectorAll('.lb-solo'), function (solo) {
     solo.addEventListener('click', function () {
